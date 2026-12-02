@@ -9,35 +9,35 @@
 *{box-sizing:border-box}
 :root{--play:#ff7a59}
 body{margin:0;padding:8px;background:radial-gradient(circle at 15% 10%,#fff2a8 0 8%,transparent 28%),radial-gradient(circle at 90% 15%,#c9f4ff 0 9%,transparent 27%),linear-gradient(145deg,#fff0f6,#effcff 55%,#f2ffe9);font-family:Tahoma,Arial,sans-serif;color:#29304b}
-main{width:min(100%,680px);margin:auto}
-h1{text-align:center;color:#7546b8;font-size:clamp(25px,6vw,35px);margin:2px 0 8px;text-shadow:0 2px 0 #fff}
+html,body{height:100%;overflow:hidden}body{min-height:100svh;padding:4px;display:flex;justify-content:center}main{width:min(100%,680px);height:100svh;max-height:100svh;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}#gameScreen{min-height:0;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+h1{text-align:center;color:#7546b8;font-size:clamp(22px,5vw,30px);margin:0 0 2px;text-shadow:0 2px 0 #fff}
 .stats{display:flex;justify-content:center;margin-bottom:7px}
-.card{background:#ffffffdf;border:2px solid #fff;border-radius:17px;padding:8px 11px;box-shadow:0 4px 0 #d9d8ef,0 7px 14px #55447713;margin-bottom:8px}
+.card{background:#ffffffdf;border:2px solid #fff;border-radius:17px;padding:6px 9px;box-shadow:0 4px 0 #d9d8ef,0 7px 14px #55447713;margin-bottom:8px}
 .label{font-size:12px;color:#766b91;font-weight:bold;margin-bottom:2px}
 .stat{font-size:clamp(17px,4.5vw,22px);font-weight:900;color:#e45b80;direction:rtl;font-variant-numeric:tabular-nums}
 .settings{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 label{display:block;font-size:12px;font-weight:bold;margin:0 0 4px;color:#62527d}
 select{width:100%;padding:8px 9px;border:2px solid #e4d9ff;border-radius:11px;background:#fff;font:inherit;font-size:13px;color:#45385e}
 .bar{display:flex;justify-content:space-between;gap:8px;margin:4px 3px 7px;font-size:12px;font-weight:bold;color:#665681}
-#boardWrap{position:relative;background:linear-gradient(145deg,#fff,#f8f1ff);padding:8px;border:2px solid #fff;border-radius:19px;box-shadow:0 5px 0 #d8c9f2,0 9px 18px #634c8a22}
+#boardWrap{position:relative;width:min(100%,calc(100svh - 390px));max-width:100%;margin:0 auto;background:linear-gradient(145deg,#fff,#f8f1ff);padding:8px;border:2px solid #fff;border-radius:19px;box-shadow:0 5px 0 #d8c9f2,0 9px 18px #634c8a22}
 #board{display:grid;gap:clamp(3px,1vw,7px);direction:ltr}
 .tile{aspect-ratio:1;min-width:0;border:1px solid #ffffffb0;border-radius:clamp(5px,1.5vw,12px);color:#fff;font-weight:1000;font-size:clamp(15px,5.5vw,32px);line-height:1;text-shadow:0 2px 2px #432d6680;box-shadow:inset 0 3px 2px #ffffffa8,inset 0 -5px 7px #0003,0 4px 0 #0003,0 6px 7px #0002;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:filter .12s,transform .12s}
 .tile:active,.tile.flash{filter:brightness(1.35);transform:translateY(3px);box-shadow:inset 0 3px 6px #0003,0 1px 0 #0003}
 .tile.picked{outline:2px solid #fff;outline-offset:-4px}
 #success{display:none;position:absolute;inset:8px;background:#50366b99;border-radius:14px;align-items:center;justify-content:center;z-index:2}
 #success span{font-size:clamp(35px,10vw,66px);font-weight:1000;color:#fff;background:linear-gradient(135deg,#ffb703,#ff6b9a);border:4px solid #fff;border-radius:22px;padding:13px 26px;box-shadow:0 7px 0 #b44d79,0 12px 24px #0004;text-shadow:0 2px 3px #9d4168}
-.selected{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;direction:rtl;min-height:23px}
+.selected{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;direction:rtl;min-height:18px;max-height:54px;overflow:hidden}
 .num{background:#fff0b8;border:1px solid #ffd66e;border-radius:7px;padding:3px 5px;font-size:var(--chosen-size,13px);font-weight:900;color:#74501b;box-shadow:0 2px 0 #e7c65e}
 .num.latest{background:#ff75a0;color:white;border-color:#ff75a0}
 #clock{text-align:center;font-size:clamp(24px,6vw,32px);font-weight:1000;direction:rtl;color:#4b83cf;font-variant-numeric:tabular-nums;line-height:1.1}
-#hint{text-align:center;color:#766b91;font-size:11px;margin-top:3px}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+#hint{text-align:center;color:#766b91;font-size:10px;margin-top:1px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px;flex:0 0 auto}
 button.action{padding:8px 5px;border:0;border-radius:11px;font:inherit;font-size:13px;font-weight:900;cursor:pointer}
 #start{background:linear-gradient(180deg,#68d6a3,#27ad79);color:white;box-shadow:0 3px 0 #16865b}
 #stop{background:linear-gradient(180deg,#ff9e91,#f06b72);color:white;box-shadow:0 3px 0 #c94e5d}
 #undo{background:linear-gradient(180deg,#a9a0ff,#8172df);color:white;box-shadow:0 3px 0 #6153b9}
 button:disabled{opacity:.45;cursor:not-allowed}
-.topbar{display:flex;justify-content:flex-start;margin:0 0 6px}
+.topbar{display:flex;justify-content:flex-start;margin:0 0 2px;flex:0 0 auto}
 .navbtn{border:0;border-radius:12px;padding:9px 18px;background:linear-gradient(180deg,#8d72df,#684bb8);color:#fff;font:inherit;font-size:14px;font-weight:900;box-shadow:0 3px 0 #4e3797;cursor:pointer}
 #helpScreen{display:none;background:#ffffffed;border:2px solid #fff;border-radius:18px;padding:16px 18px;box-shadow:0 4px 0 #d9d8ef;line-height:1.9}
 #helpScreen h2{color:#7546b8;text-align:center;margin:4px 0 12px}
@@ -46,24 +46,27 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #helpScreen ul{padding-right:22px;margin:4px 0}
 
 /* بخش مستقل ارتباط با سازنده */
-.maker-contact{margin-top:18px;padding:17px 15px;border:2px solid #d6a84f;border-radius:18px;background:linear-gradient(145deg,#fff8df,#f8eaff);box-shadow:0 4px 0 #e8d39e;text-align:center;font-family:Georgia,"B Nazanin",serif;color:#4d3868}
+.maker-contact{margin-top:12px;padding:17px 15px;border:2px solid #d6a84f;border-radius:18px;background:linear-gradient(145deg,#fff8df,#f8eaff);box-shadow:0 4px 0 #e8d39e;text-align:center;font-family:Georgia,"B Nazanin",serif;color:#4d3868}
 .maker-contact h3{margin:0 0 8px;color:#8b5b18;font-family:Georgia,"B Nazanin",serif;font-size:18px}
 .maker-contact .maker-brand{font-family:Georgia,"Trebuchet MS",sans-serif;font-weight:800;letter-spacing:.6px;direction:ltr;color:#7042a5;font-size:19px;margin:5px 0}
 .maker-contact p{font-family:Georgia,"B Nazanin",serif;font-size:14px;line-height:1.9;margin:6px 0}
 .maker-contact a{display:inline-block;color:#6b3fa0;font-family:Georgia,"Trebuchet MS",sans-serif;font-weight:700;text-decoration:none;border-bottom:1px dashed #9b75c2;direction:ltr}
 
 @media(max-width:420px){
- body{padding:5px}
+ body{padding:3px}
+ main{width:100%}
+ #boardWrap{width:min(100%,calc(100svh - 345px))}
  h1{margin:0 0 5px}
- .card{padding:6px 8px;margin-bottom:6px;border-radius:14px}
+ .card{padding:4px 7px;margin-bottom:3px;border-radius:12px}
  #boardWrap{padding:6px}
  .tile{font-size:clamp(14px,6vw,27px)}
  .settings{gap:6px}
  .actions{gap:6px;margin-top:7px}
- button.action{padding:7px 3px;font-size:12px}
+ button.action{padding:6px 3px;font-size:12px}
 }
 @media(max-height:760px){
- body{padding-top:4px;padding-bottom:4px}
+ body{padding-top:2px;padding-bottom:2px}
+ #boardWrap{width:min(100%,calc(100svh - 320px))}
  h1{font-size:25px;margin-bottom:4px}
  .card{padding:5px 8px;margin-bottom:5px}
  #boardWrap{padding:5px}
@@ -74,9 +77,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </head>
 <body>
 <main>
-<div class="topbar"><button class="navbtn" id="helpButton" type="button">راهنما</button></div>
 <section id="gameScreen">
 <h1>🎈 بازی تیزچین 🎨</h1>
+<div class="topbar"><button class="navbtn" id="helpButton" type="button">راهنما</button></div>
 <div class="stats">
  <div class="card"><div class="label">🏆 بهترین رکورد</div><div class="stat" id="best">--:--.---</div></div>
 </div>
@@ -101,14 +104,16 @@ button:disabled{opacity:.45;cursor:not-allowed}
  <h3>۴. دکمه‌های بازی</h3><ul><li><b>شروع:</b> زمان‌سنج را فعال می‌کند.</li><li><b>تمام:</b> بازی را موقتاً متوقف می‌کند؛ برای ادامه دوباره شروع را بزن.</li><li><b>برگشت:</b> آخرین انتخاب درست را به حالت قبل برمی‌گرداند.</li></ul>
  <h3>۵. رکورد و پیشرفت</h3><p>زمان بازی و تعداد عددهای پیدا‌شده نمایش داده می‌شود. بهترین رکورد هر اندازه و هر نوع بازی جداگانه نگهداری می‌شود.</p>
  <p style="text-align:center;margin-top:14px"><b>آماده‌ای؟ برگرد به بازی و رکورد خودت را بهتر کن! 🎈</b></p>
-</section>
-
  <div class="maker-contact" role="contentinfo" aria-label="ارتباط با سازنده">
   <h3>ارتباط با سازنده</h3>
   <div class="maker-brand">ATA Nova Apps</div>
   <p>توسعه‌دهنده و ارائه‌دهنده اپلیکیشن‌های کاربردی در زمینه آموزشی، افزایش توانمندی و تغییر دیدگاه</p>
   <p>ایمیل: <a href="mailto:Lotosman@gmail.com">Lotosman@gmail.com</a></p>
+  <p>تلگرام: <a href="https://t.me/HeavenlyTiger" target="_blank" rel="noopener">t.me/HeavenlyTiger</a></p>
  </div>
+</section>
+
+
 
 </main>
 <script>
