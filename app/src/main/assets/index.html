@@ -22,8 +22,8 @@ select{width:100%;padding:5px 7px;border:2px solid #e4d9ff;border-radius:11px;ba
 #boardWrap{position:relative;width:min(100%,calc(100dvh - 420px));max-width:100%;max-height:min(calc(100dvh - 420px),42vh);aspect-ratio:1;flex:0 1 auto;min-height:0;margin:0 auto;background:linear-gradient(145deg,#fff,#f8f1ff);padding:5px;border:2px solid #fff;border-radius:15px;box-shadow:0 4px 0 #d8c9f2,0 7px 14px #634c8a22}
 #board{display:grid;gap:clamp(3px,1vw,7px);direction:ltr}
 .tile{aspect-ratio:1;min-width:0;border:1px solid #ffffffb0;border-radius:clamp(5px,1.5vw,12px);color:#fff;font-weight:1000;font-size:clamp(15px,5.5vw,32px);line-height:1;text-shadow:0 2px 2px #432d6680;box-shadow:inset 0 3px 2px #ffffffa8,inset 0 -5px 7px #0003,0 4px 0 #0003,0 6px 7px #0002;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:filter .12s,transform .12s}
-.tile:active,.tile.flash{filter:brightness(1.35);transform:translateY(3px);box-shadow:inset 0 3px 6px #0003,0 1px 0 #0003}
-.tile.picked{outline:2px solid #fff;outline-offset:-4px}
+.tile:active,.tile.flash{filter:none;transform:none;box-shadow:inset 0 3px 2px #ffffffa8,inset 0 -5px 7px #0003,0 4px 0 #0003,0 6px 7px #0002}
+.tile.picked{outline:none;outline-offset:0}
 #success{display:none;position:absolute;inset:8px;background:#50366b99;border-radius:14px;align-items:center;justify-content:center;z-index:2}
 #success span{font-size:clamp(35px,10vw,66px);font-weight:1000;color:#fff;background:linear-gradient(135deg,#ffb703,#ff6b9a);border:4px solid #fff;border-radius:22px;padding:13px 26px;box-shadow:0 7px 0 #b44d79,0 12px 24px #0004;text-shadow:0 2px 3px #9d4168}
 .selected{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;direction:rtl;min-height:14px;max-height:30px;overflow:hidden}
@@ -37,7 +37,7 @@ button.action{padding:6px 4px;border:0;border-radius:11px;font:inherit;font-size
 #stop{background:linear-gradient(180deg,#ff9e91,#f06b72);color:white;box-shadow:0 3px 0 #c94e5d}
 #undo{background:linear-gradient(180deg,#a9a0ff,#8172df);color:white;box-shadow:0 3px 0 #6153b9}
 button:disabled{opacity:.45;cursor:not-allowed}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;flex:0 0 auto;min-height:34px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 3px;flex:0 0 auto;min-height:36px}.topbar h1{flex:1;text-align:right}.topbar .navbtn{flex:0 0 auto}
 .navbtn{border:0;border-radius:10px;padding:6px 13px;background:linear-gradient(180deg,#8d72df,#684bb8);color:#fff;font:inherit;font-size:14px;font-weight:900;box-shadow:0 3px 0 #4e3797;cursor:pointer}
 #helpScreen{display:none;background:#ffffffed;border:2px solid #fff;border-radius:18px;padding:10px 13px;box-shadow:0 4px 0 #d9d8ef;line-height:1.65;overflow-y:auto;min-height:0;flex:1}
 #helpScreen h2{color:#7546b8;text-align:center;margin:4px 0 12px}
@@ -77,9 +77,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </head>
 <body>
 <main>
+<div class="topbar"><h1>🎈 بازی تیزچین 🎨</h1><button class="navbtn" id="helpButton" type="button">راهنما</button></div>
 <section id="gameScreen">
-<h1>🎈 بازی تیزچین 🎨</h1>
-<div class="topbar"><button class="navbtn" id="helpButton" type="button">راهنما</button></div>
 <div class="stats">
  <div class="card"><div class="label">🏆 بهترین رکورد</div><div class="stat" id="best">--:--.---</div></div>
 </div>
@@ -120,7 +119,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 (()=>{'use strict';
 const $=id=>document.getElementById(id),sizeEl=$('size'),modeEl=$('mode'),board=$('board');
 const gameScreen=$('gameScreen'),helpScreen=$('helpScreen'),helpButton=$('helpButton');
-helpButton.addEventListener('click',()=>{const showingHelp=helpScreen.style.display==='block';gameScreen.style.display=showingHelp?'block':'none';helpScreen.style.display=showingHelp?'none':'block';helpButton.textContent=showingHelp?'راهنما':'بازی';window.scrollTo(0,0)});
+helpButton.addEventListener('click',()=>{const showingHelp=helpScreen.style.display==='block';gameScreen.style.display=showingHelp?'flex':'none';helpScreen.style.display=showingHelp?'none':'block';helpButton.textContent=showingHelp?'راهنما':'بازی';window.scrollTo(0,0)});
 const colors=['#e53935','#159447','#1769c2','#8e44ad','#e58b13','#087e8b','#b83280','#5264ae'];
 let n=3,mode='fixed',nums=[],picked=[],history=[],running=false,finished=false,startAt=0,elapsed=0,timerId=null,bests={};
 try{bests=JSON.parse(localStorage.getItem('tizchinBest_v1')||'{}')||{}}catch(e){}
@@ -139,7 +138,7 @@ function update(){
 function render(){
  board.innerHTML='';board.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;let color=colors[(n-3)%colors.length];
  nums.forEach(v=>{let b=document.createElement('button');b.type='button';b.className='tile'+(picked.includes(v)?' picked':'');b.textContent=fa(v);b.style.background=`linear-gradient(145deg,${color},${color} 55%,#0003)`;b.setAttribute('aria-label','عدد '+fa(v));
- b.addEventListener('click',()=>{if(!running||finished)return;b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),150);if(v!==picked.length+1)return;
+ b.addEventListener('click',()=>{if(!running||finished)return;if(v!==picked.length+1)return;
  history.push({nums:nums.slice(),picked:picked.slice(),elapsed});picked.push(v);if(mode==='variable'&&picked.length<n*n)shuffle(nums);render();
  if(picked.length===n*n)win();
  });board.appendChild(b)});update();
