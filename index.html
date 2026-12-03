@@ -39,7 +39,7 @@ button.action{padding:6px 4px;border:0;border-radius:11px;font:inherit;font-size
 button:disabled{opacity:.45;cursor:not-allowed}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 3px;flex:0 0 auto;min-height:36px}.topbar h1{flex:1;text-align:right}.topbar .navbtn{flex:0 0 auto}
 .navbtn{border:0;border-radius:10px;padding:6px 13px;background:linear-gradient(180deg,#8d72df,#684bb8);color:#fff;font:inherit;font-size:14px;font-weight:900;box-shadow:0 3px 0 #4e3797;cursor:pointer}
-#helpScreen{display:none;background:#ffffffed;border:2px solid #fff;border-radius:18px;padding:10px 13px;box-shadow:0 4px 0 #d9d8ef;line-height:1.65;overflow-y:auto;min-height:0;flex:1}
+#helpScreen{display:none;background:#ffffffed;border:2px solid #fff;border-radius:18px;padding:10px 13px;box-shadow:0 4px 0 #d9d8ef;line-height:1.65;overflow-y:auto;min-height:0;flex:1}.help-topbar{position:sticky;top:-10px;z-index:5;background:#ffffffed;padding:5px 0;margin:0 0 8px}
 #helpScreen h2{color:#7546b8;text-align:center;margin:4px 0 12px}
 #helpScreen h3{color:#4b83cf;margin:12px 0 3px;font-size:16px}
 #helpScreen p{margin:4px 0}
@@ -95,6 +95,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </div>
 </section>
 <section id="helpScreen" aria-labelledby="helpTitle">
+ <div class="topbar help-topbar"><span style="font-weight:900;color:#7546b8">راهنمای بازی تیزچین</span><button class="navbtn" id="gameButton" type="button">بازی</button></div>
  <h2 id="helpTitle">راهنمای بازی تیزچین</h2>
  <p>هدف بازی این است که عددهای روی خانه‌های رنگی را به ترتیب از ۱ تا آخرین عدد پیدا کنی.</p>
  <h3>۱. انتخاب اندازه جدول</h3><p>از قسمت «تعداد مربع‌ها» اندازه جدول را انتخاب کن. می‌توانی از ۳×۳ تا ۱۰×۱۰ بازی کنی.</p>
