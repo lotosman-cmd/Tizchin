@@ -37,7 +37,7 @@ button.action{padding:6px 4px;border:0;border-radius:11px;font:inherit;font-size
 #stop{background:linear-gradient(180deg,#ff9e91,#f06b72);color:white;box-shadow:0 3px 0 #c94e5d}
 #undo{background:linear-gradient(180deg,#a9a0ff,#8172df);color:white;box-shadow:0 3px 0 #6153b9}
 button:disabled{opacity:.45;cursor:not-allowed}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 3px;flex:0 0 auto;min-height:36px}.topbar h1{flex:1;text-align:right}.topbar .navbtn{flex:0 0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 3px;flex:0 0 auto;min-height:36px}.topbar h1{flex:1;text-align:center}.topbar .navbtn{flex:0 0 auto}
 .navbtn{border:0;border-radius:10px;padding:6px 13px;background:linear-gradient(180deg,#8d72df,#684bb8);color:#fff;font:inherit;font-size:14px;font-weight:900;box-shadow:0 3px 0 #4e3797;cursor:pointer}
 #helpScreen{display:none;background:#ffffffed;border:2px solid #fff;border-radius:18px;padding:10px 13px;box-shadow:0 4px 0 #d9d8ef;line-height:1.65;overflow-y:auto;min-height:0;flex:1}.help-topbar{position:sticky;top:-10px;z-index:5;background:#ffffffed;padding:5px 0;margin:0 0 8px}
 #helpScreen h2{color:#7546b8;text-align:center;margin:4px 0 12px}
@@ -77,8 +77,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </head>
 <body>
 <main>
-<div class="topbar"><h1>🎈 بازی تیزچین 🎨</h1><button class="navbtn" id="helpButton" type="button">راهنما</button></div>
 <section id="gameScreen">
+<div class="topbar"><h1>🎈 بازی تیزچین 🎨</h1><button class="navbtn" id="helpButton" type="button">راهنما</button></div>
 <div class="stats">
  <div class="card"><div class="label">🏆 بهترین رکورد</div><div class="stat" id="best">--:--.---</div></div>
 </div>
@@ -95,7 +95,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </div>
 </section>
 <section id="helpScreen" aria-labelledby="helpTitle">
- <div class="topbar help-topbar"><span style="font-weight:900;color:#7546b8">راهنمای بازی تیزچین</span><button class="navbtn" id="gameButton" type="button">بازی</button></div>
+ <div class="topbar help-topbar"><button class="navbtn" id="gameButton" type="button">بازی</button></div>
  <h2 id="helpTitle">راهنمای بازی تیزچین</h2>
  <p>هدف بازی این است که عددهای روی خانه‌های رنگی را به ترتیب از ۱ تا آخرین عدد پیدا کنی.</p>
  <h3>۱. انتخاب اندازه جدول</h3><p>از قسمت «تعداد مربع‌ها» اندازه جدول را انتخاب کن. می‌توانی از ۳×۳ تا ۱۰×۱۰ بازی کنی.</p>
@@ -120,7 +120,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 (()=>{'use strict';
 const $=id=>document.getElementById(id),sizeEl=$('size'),modeEl=$('mode'),board=$('board');
 const gameScreen=$('gameScreen'),helpScreen=$('helpScreen'),helpButton=$('helpButton');
-helpButton.addEventListener('click',()=>{const showingHelp=helpScreen.style.display==='block';gameScreen.style.display=showingHelp?'flex':'none';helpScreen.style.display=showingHelp?'none':'block';helpButton.textContent=showingHelp?'راهنما':'بازی';window.scrollTo(0,0)});
+helpButton.addEventListener('click',()=>{gameScreen.style.display='none';helpScreen.style.display='block';helpScreen.scrollTop=0;window.scrollTo(0,0)});\n$('gameButton').addEventListener('click',()=>{helpScreen.style.display='none';gameScreen.style.display='flex';window.scrollTo(0,0)});
 const colors=['#e53935','#159447','#1769c2','#8e44ad','#e58b13','#087e8b','#b83280','#5264ae'];
 let n=3,mode='fixed',nums=[],picked=[],history=[],running=false,finished=false,startAt=0,elapsed=0,timerId=null,bests={};
 try{bests=JSON.parse(localStorage.getItem('tizchinBest_v1')||'{}')||{}}catch(e){}
