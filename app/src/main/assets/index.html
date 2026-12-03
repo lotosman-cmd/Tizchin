@@ -120,7 +120,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 (()=>{'use strict';
 const $=id=>document.getElementById(id),sizeEl=$('size'),modeEl=$('mode'),board=$('board');
 const gameScreen=$('gameScreen'),helpScreen=$('helpScreen'),helpButton=$('helpButton');
-helpButton.addEventListener('click',()=>{gameScreen.style.display='none';helpScreen.style.display='block';helpScreen.scrollTop=0;window.scrollTo(0,0)});\n$('gameButton').addEventListener('click',()=>{helpScreen.style.display='none';gameScreen.style.display='flex';window.scrollTo(0,0)});
+helpButton.addEventListener('click',()=>{gameScreen.style.display='none';helpScreen.style.display='block';helpScreen.scrollTop=0;window.scrollTo(0,0)});
+$('gameButton').addEventListener('click',()=>{helpScreen.style.display='none';gameScreen.style.display='flex';window.scrollTo(0,0)});
 const colors=['#e53935','#159447','#1769c2','#8e44ad','#e58b13','#087e8b','#b83280','#5264ae'];
 let n=3,mode='fixed',nums=[],picked=[],history=[],running=false,finished=false,startAt=0,elapsed=0,timerId=null,bests={};
 try{bests=JSON.parse(localStorage.getItem('tizchinBest_v1')||'{}')||{}}catch(e){}
